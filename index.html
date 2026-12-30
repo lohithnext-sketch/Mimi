@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday Mimi 🌹</title>
+  <!-- Google Fonts: Dancing Script, Poppins, and Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Hind+Siliguri:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =================================================================
+       1. LUSH RUBY-WINE TO CRIMSON-ROSE THEME & ROMANTIC MODE TOKENS
+       ================================================================= */
+    :root {
+      --bg-1: #240413;
+      --bg-2: #5b0b29;
+      --bg-3: #8a123c;
+      --bg-4: #300516;
+      --card-bg: rgba(78, 10, 35, 0.82);
+      --card-border: rgba(255, 209, 102, 0.45);
+      --card-shadow: 0 18px 42px rgba(20, 2, 10, 0.45), inset 0 1px 0 rgba(255, 233, 168, 0.28);
+      --rose-bright: #ff1744;
+      --rose-pop: #ff3b6b;
+      --pink-soft: #ff8fab;
+      --gold: #ffd166;
+      --gold-light: #ffe9a8;
+      --text: #fff8fa;
+      --text-soft: #ffe3eb;
+      --font-script: "Dancing Script", Georgia, cursive;
+      --font-body: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-bangla: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+    }
+
+    body.romantic-mode {
+      --bg-1: #3a061c;
+      --bg-2: #8f1340;
+      --bg-3: #c41e58;
+      --bg-4: #2b0413;
+      --card-bg: rgba(98, 14, 46, 0.86);
+      --card-border: rgba(255, 233, 168, 0.78);
+      --card-shadow: 0 20px 50px rgba(45, 4, 22, 0.55), 0 0 26px rgba(255, 209, 102, 0.22), inset 0 1px 0 rgba(255, 240, 195, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      width: 100%;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      font-size: 16.5px;
+      line-height: 1.7;
+      color: var(--text);
+      background: linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 34%, var(--bg-3) 68%, var(--bg-4) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      transition: background 1.2s ease;
+    }
+
+    /* Soft drifting rose-pink & warm golden radial glow halos */
+    .glow-halo {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.42;
+      will-change: transform;
+      animation: driftHalo 12s ease-in-out infinite alternate;
+      transition: opacity 1s ease;
+    }
+    body.romantic-mode .glow-halo {
+      opacity: 0.62;
+    }
+    .halo-1 {
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(255, 92, 138, 0.65), transparent 70%);
+      top: -60px;
+      left: -80px;
+    }
+    .halo-2 {
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(255, 209, 102, 0.48), transparent 70%);
+      bottom: -80px;
+      right: -90px;
+      animation-delay: -5s;
+    }
+    .halo-3 {
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(255, 23, 68, 0.45), transparent 70%);
+      top: 42%;
+      left: 50%;
+      transform: translateX(-50%);
+      animation-delay: -2.5s;
+    }
+    @keyframes driftHalo {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(24px, 32px, 0) scale(1.14); }
+    }
+
+    /* Single high-DPI full-viewport canvas (zero shadowBlur lag) */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    /* =================================================================
+       2. DEDICATED CLEAN FIXED TOP BAR + 3PX PROGRESS BAR
+       ================================================================= */
+    #top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 52px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      background: rgba(38, 5, 18, 0.88);
+      border-bottom: 1px solid rgba(255, 209, 102, 0.25);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
+    }
+    .brand-title {
+      font-family: var(--font-script);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+    #music-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 209, 102, 0.55);
+      background: rgba(88, 12, 40, 0.85);
+      color: var(--gold-light);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.16s ease, background 0.25s ease;
+    }
+    #music-btn:active {
+      transform: scale(0.94);
+    }
+    #music-btn.playing {
+      background: linear-gradient(135deg, #d90429, #ff3b6b);
+      border-color: var(--gold-light);
+      color: #fff;
+    }
+    #scroll-progress {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #ff3b6b, #ffd166, #ffe9a8);
+      box-shadow: 0 0 10px rgba(255, 209, 102, 0.75);
+      transition: width 0.08s linear;
+    }
+
+    /* =================================================================
+       3. PRIVATE LOCK SCREEN (ALWAYS OVER ANIMATED ROSES)
+       ================================================================= */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 25%, rgba(138, 18, 60, 0.92), rgba(36, 4, 19, 0.94) 72%);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    #lock-screen.unlocked {
+      opacity: 0;
+      transform: scale(1.05);
+      pointer-events: none;
+    }
+    .lock-card {
+      width: 100%;
+      max-width: 390px;
+      padding: 34px 24px 30px;
+      text-align: center;
+      background: rgba(68, 8, 30, 0.9);
+      border: 1.5px solid rgba(255, 209, 102, 0.52);
+      border-radius: 26px;
+      box-shadow: 0 24px 60px rgba(15, 1, 8, 0.65), inset 0 1px 0 rgba(255, 233, 168, 0.32);
+    }
+    .lock-rose-svg {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 10px;
+      display: block;
+      animation: rosePulse 2.2s ease-in-out infinite;
+    }
+    @keyframes rosePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09); }
+    }
+    .lock-card h1 {
+      font-family: var(--font-script);
+      font-size: 2.35rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.15;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 16px rgba(255, 23, 68, 0.4);
+    }
+    .lock-card p {
+      font-size: 1rem;
+      color: var(--text-soft);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+    .lock-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(255, 209, 102, 0.55);
+      background: rgba(30, 3, 14, 0.85);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      text-align: center;
+      outline: none;
+      margin-bottom: 10px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .lock-input::placeholder {
+      color: rgba(255, 198, 214, 0.65);
+    }
+    .lock-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(255, 59, 107, 0.25);
+    }
+    .lock-error {
+      min-height: 24px;
+      font-size: 0.92rem;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+    .shake {
+      animation: shake 0.4s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      22% { transform: translateX(-8px); }
+      44% { transform: translateX(8px); }
+      66% { transform: translateX(-5px); }
+      88% { transform: translateX(5px); }
+    }
+
+    /* =================================================================
+       4. GLOWING BUTTONS
+       ================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 14px 24px;
+      border-radius: 999px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--rose-bright), var(--rose-pop));
+      box-shadow: 0 10px 26px rgba(255, 23, 68, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+      text-align: center;
+    }
+    .btn:active {
+      transform: scale(0.95);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #f4a226, #ffd166, #ffe9a8);
+      color: #360517;
+      box-shadow: 0 10px 28px rgba(255, 209, 102, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      font-weight: 700;
+    }
+    .btn-wide {
+      width: 100%;
+    }
+
+    /* =================================================================
+       5. MAIN CONTENT, HERO, CARDS & TYPOGRAPHY
+       ================================================================= */
+    #main-content {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 76px 16px 96px;
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    #main-content.mounted {
+      display: block;
+    }
+    #main-content.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .pill-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: rgba(255, 209, 102, 0.14);
+      border: 1px solid rgba(255, 209, 102, 0.5);
+      margin-bottom: 14px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 18px 4px 12px;
+    }
+    .hero-title {
+      font-family: var(--font-script);
+      font-size: clamp(2.4rem, 10vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.12;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #ffe9a8, #ff8fab, #fff8fa, #ffd166, #ffe9a8);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 4.5s linear infinite;
+    }
+    @keyframes shimmer {
+      to { background-position: 240% center; }
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--text-soft);
+      max-width: 500px;
+      margin: 0 auto 22px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 24px;
+      padding: 26px 20px;
+      margin-top: 24px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      transition: opacity 0.7s ease, transform 0.7s ease, border-color 0.8s ease, background 0.8s ease;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .section-head {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: var(--font-script);
+      font-size: clamp(1.75rem, 6vw, 2.2rem);
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.2;
+      margin-top: 4px;
+    }
+    .section-sub {
+      font-size: 0.98rem;
+      color: var(--text-soft);
+      margin-top: 6px;
+    }
+
+    /* Letter Typewriter */
+    #typewriter-box {
+      font-size: 1.03rem;
+      line-height: 1.78;
+      color: var(--text);
+      min-height: 160px;
+      white-space: pre-line;
+      word-wrap: break-word;
+    }
+    .tw-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background: var(--gold);
+      vertical-align: -2px;
+      margin-left: 2px;
+      animation: blink 0.8s infinite;
+    }
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    /* Interactive Rose Garden */
+    .garden-wrap {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      border-radius: 20px;
+      border: 1.5px solid rgba(255, 209, 102, 0.42);
+      background: radial-gradient(circle at 50% 88%, #7a1036, #280412 82%);
+      overflow: hidden;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    #garden-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .garden-counter {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      background: rgba(34, 4, 15, 0.85);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      pointer-events: none;
+    }
+
+    /* =================================================================
+       6. ZERO-OVERFLOW CSS GRID 3D FLIP CARDS
+       ================================================================= */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 10px;
+    }
+    @media (min-width: 560px) {
+      .flip-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .flip-card {
+      width: 100%;
+      perspective: 1100px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      display: grid;
+      width: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      grid-area: 1 / 1;
+      width: 100%;
+      padding: 22px 20px;
+      border-radius: 20px;
+      border: 1.5px solid rgba(255, 209, 102, 0.45);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      word-wrap: break-word;
+    }
+    .flip-front {
+      background: linear-gradient(155deg, rgba(110, 14, 48, 0.92), rgba(54, 7, 25, 0.95));
+      color: var(--gold-light);
+    }
+    .flip-emoji {
+      font-size: 2.35rem;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+    .flip-title {
+      font-family: var(--font-script);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.2;
+    }
+    .flip-tap-hint {
+      font-size: 0.85rem;
+      color: var(--pink-soft);
+      margin-top: 8px;
+      font-weight: 500;
+    }
+    .flip-back {
+      background: linear-gradient(155deg, #b8194a, #640b2a);
+      border-color: var(--gold);
+      color: var(--text);
+      font-size: 1.03rem;
+      line-height: 1.7;
+      transform: rotateY(180deg);
+    }
+
+    /* Secret Wax-Sealed Bangla Love Note */
+    .seal-wrap {
+      text-align: center;
+    }
+    .wax-seal {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      margin: 12px auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      cursor: pointer;
+      background: radial-gradient(circle at 30% 30%, #ff4d7d, #b00b32);
+      border: 3px solid var(--gold);
+      box-shadow: 0 10px 26px rgba(255, 23, 68, 0.45);
+      animation: rosePulse 2.1s ease-in-out infinite;
+    }
+    .wax-seal:active {
+      transform: scale(0.92);
+    }
+    #bangla-note {
+      display: none;
+      margin-top: 16px;
+      padding: 22px 18px;
+      border-radius: 18px;
+      background: rgba(34, 4, 15, 0.78);
+      border: 1.5px solid rgba(255, 209, 102, 0.55);
+      animation: fadeUp 0.55s ease;
+    }
+    .bangla-lines {
+      font-family: var(--font-bangla);
+      font-size: 1.32rem;
+      line-height: 1.85;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+    .bangla-meaning {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      font-size: 0.97rem;
+      line-height: 1.65;
+      color: var(--text-soft);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Interactive 2-Tier Red-Velvet Birthday Cake */
+    .cake-wrap {
+      text-align: center;
+    }
+    .cake {
+      display: inline-block;
+      margin: 24px auto 14px;
+      cursor: pointer;
+      padding: 16px 20px 6px;
+    }
+    .candles {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: -4px;
+      position: relative;
+      z-index: 3;
+    }
+    .candle {
+      position: relative;
+      width: 11px;
+      height: 36px;
+      border-radius: 4px;
+      background: repeating-linear-gradient(45deg, #fff8fa, #fff8fa 5px, #ff3b6b 5px, #ff3b6b 10px);
+    }
+    .flame {
+      position: absolute;
+      top: -19px;
+      left: 50%;
+      width: 14px;
+      height: 21px;
+      margin-left: -7px;
+      background: radial-gradient(circle at 50% 72%, #fffde7, #ffb703 55%, #ff2e00 95%);
+      border-radius: 50% 50% 45% 45%;
+      box-shadow: 0 0 12px rgba(255, 190, 60, 0.85);
+      animation: flicker 0.18s ease-in-out infinite alternate;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .smoke {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      width: 9px;
+      height: 9px;
+      margin-left: -4.5px;
+      border-radius: 50%;
+      background: rgba(255, 248, 250, 0.72);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .cake.blown .flame {
+      opacity: 0;
+      transform: scale(0);
+    }
+    .cake.blown .smoke {
+      animation: riseSmoke 1.7s ease-out forwards;
+    }
+    @keyframes riseSmoke {
+      0% { opacity: 0.8; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-42px) translateX(10px) scale(2.6); }
+    }
+    @keyframes flicker {
+      from { transform: scale(1) rotate(-4deg); }
+      to { transform: scale(1.12) rotate(4deg); }
+    }
+    .cake-top {
+      width: 126px;
+      height: 40px;
+      margin: 0 auto;
+      border-radius: 16px 16px 4px 4px;
+      background: linear-gradient(180deg, #ff8fab, #e11d48);
+      border-top: 6px solid #fff8fa;
+      box-shadow: inset 0 -4px 8px rgba(80, 4, 24, 0.3);
+    }
+    .cake-bottom {
+      width: 184px;
+      height: 54px;
+      margin: 0 auto;
+      border-radius: 6px 6px 14px 14px;
+      background: linear-gradient(180deg, #9b1237, #59061f);
+      border-top: 6px solid var(--gold);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+    }
+    .cake-plate {
+      width: 214px;
+      height: 8px;
+      margin: 0 auto;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffd166, #fff8fa, #ffd166);
+    }
+    #cake-msg {
+      margin-top: 12px;
+      min-height: 26px;
+      font-size: 1.03rem;
+      font-weight: 500;
+      color: var(--gold-light);
+    }
+    #relight-btn {
+      display: none;
+      margin: 12px auto 0;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 209, 102, 0.55);
+      background: transparent;
+      color: var(--gold-light);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Closing Promise & Open-When Mood Pills */
+    .promise-text {
+      font-size: 1.03rem;
+      line-height: 1.78;
+      color: var(--text);
+      text-align: center;
+    }
+    .mood-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0 12px;
+    }
+    .mood-pill {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 209, 102, 0.45);
+      background: rgba(34, 4, 15, 0.72);
+      color: var(--gold-light);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .mood-pill:active {
+      transform: scale(0.95);
+    }
+    .mood-pill.active {
+      background: linear-gradient(135deg, var(--rose-bright), var(--rose-pop));
+      border-color: var(--gold-light);
+      color: #fff;
+    }
+    #mood-note {
+      display: none;
+      margin: 8px 0 22px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(30, 3, 14, 0.75);
+      border: 1px solid rgba(255, 209, 102, 0.42);
+      color: var(--text-soft);
+      font-size: 1rem;
+      line-height: 1.7;
+      text-align: center;
+      animation: fadeUp 0.4s ease;
+    }
+
+    /* Romantic Mode Finale Card */
+    #love-response-card {
+      display: none;
+      margin-top: 24px;
+      text-align: center;
+      background: linear-gradient(155deg, rgba(140, 14, 58, 0.94), rgba(66, 7, 30, 0.96));
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 42px rgba(255, 209, 102, 0.34);
+      animation: fadeUp 0.65s ease;
+    }
+    .finale-bangla {
+      font-family: var(--font-bangla);
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin: 8px 0 12px;
+      text-shadow: 0 0 16px rgba(255, 209, 102, 0.45);
+    }
+    .finale-body {
+      font-size: 1.03rem;
+      line-height: 1.78;
+      color: var(--text);
+      white-space: pre-line;
+      margin-bottom: 20px;
+    }
+
+    /* Shockwave Ring & Non-Overlapping Pop-Up Tags */
+    .shockwave-ring {
+      position: fixed;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      pointer-events: none;
+      z-index: 50;
+      transform: translate(-50%, -50%);
+      animation: shockwave 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shockwave {
+      0% { width: 32px; height: 32px; opacity: 0.95; }
+      100% { width: 150vmax; height: 150vmax; opacity: 0; }
+    }
+    .pop-tag {
+      position: fixed;
+      z-index: 40;
+      pointer-events: none;
+      font-family: var(--font-script);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+      white-space: nowrap;
+      animation: popFloat 2s ease forwards;
+    }
+    @keyframes popFloat {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.75); }
+      20% { opacity: 1; transform: translate(-50%, -12px) scale(1.06); }
+      100% { opacity: 0; transform: translate(-50%, -74px) scale(0.95); }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 34px;
+      font-size: 0.92rem;
+      color: var(--text-soft);
+      opacity: 0.9;
+    }
+
+    @media (max-width: 420px) {
+      .hero-actions .btn {
+        width: 100%;
+      }
+      .card {
+        padding: 22px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Soft Glowing Halos -->
+  <div class="glow-halo halo-1" aria-hidden="true"></div>
+  <div class="glow-halo halo-2" aria-hidden="true"></div>
+  <div class="glow-halo halo-3" aria-hidden="true"></div>
+
+  <!-- Full-Screen Crisp DPR Canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Dedicated Clean Fixed Top Bar -->
+  <header id="top-bar">
+    <span class="brand-title">For Mimi 🌹</span>
+    <button id="music-btn" type="button">🎵 Sound: Off</button>
+    <div id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <!-- Private Lock Screen -->
+  <div id="lock-screen">
+    <div class="lock-card" id="lock-card">
+      <svg class="lock-rose-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="50" cy="42" r="32" fill="rgba(255,59,107,0.22)" />
+        <path d="M50 56V90" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>
+        <path d="M50 74C38 72 32 64 30 60C38 60 46 64 50 70" fill="#16a34a"/>
+        <path d="M50 78C62 76 68 68 70 64C62 64 54 68 50 74" fill="#22c55e"/>
+        <circle cx="50" cy="40" r="21" fill="#c9184a"/>
+        <circle cx="40" cy="36" r="14" fill="#ff1744"/>
+        <circle cx="60" cy="36" r="14" fill="#e11d48"/>
+        <circle cx="50" cy="29" r="14" fill="#ff3b6b"/>
+        <circle cx="50" cy="41" r="13" fill="#ff4d6d"/>
+        <circle cx="50" cy="39" r="7" fill="#ff8fab"/>
+        <circle cx="50" cy="39" r="3.5" fill="#ffd166"/>
+      </svg>
+      <h1>For My Cute Mimi</h1>
+      <p>Sirf tumhare liye banaya hai… apna pyaara naam likho aur surprise kholo! 🌹</p>
+      <input
+        id="lock-input"
+        class="lock-input"
+        type="text"
+        placeholder="Enter secret name..."
+        autocomplete="off"
+        autocapitalize="off"
+      />
+      <div id="lock-error" class="lock-error"></div>
+      <button id="unlock-btn" class="btn btn-gold btn-wide" type="button">Open My Surprise 💖</button>
+    </div>
+  </div>
+
+  <!-- Main Birthday Page -->
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="pill-badge">FROM LOHITH • HAPPY BIRTHDAY</div>
+      <h1 class="hero-title">Happy Birthday Mimi 🌹</h1>
+      <p class="hero-sub">
+        Israt Jahan Mim — Subho Jonmodin meri jaan! Aaj ka din sirf tumhare liye hai, full of red roses and love.
+      </p>
+      <div class="hero-actions">
+        <button class="btn" id="rose-storm-btn" type="button">🌹 Shower Red Roses</button>
+        <button class="btn btn-gold" id="popper-btn" type="button">🎉 Party Poppers</button>
+      </div>
+    </section>
+
+    <!-- Letter Card -->
+    <section class="card reveal" id="letter-card">
+      <div class="section-head">
+        <span class="pill-badge">FOR YOU</span>
+        <h2 class="section-title">💌 Dil Se Ek Chhoti Si Baat</h2>
+      </div>
+      <div id="typewriter-box"></div>
+    </section>
+
+    <!-- Bloom-a-Rose Interactive Garden -->
+    <section class="card reveal">
+      <div class="section-head">
+        <span class="pill-badge">INTERACTIVE</span>
+        <h2 class="section-title">🌹 Apne Roses Khilao</h2>
+        <p class="section-sub">Neeche kahin bhi tap karo aur fresh red roses khilte dekho!</p>
+      </div>
+      <div class="garden-wrap" id="garden-wrap">
+        <canvas id="garden-canvas"></canvas>
+        <div class="garden-counter" id="garden-counter">🌹 3 Roses</div>
+      </div>
+    </section>
+
+    <!-- 4 Zero-Overflow Flip Cards -->
+    <section class="card reveal">
+      <div class="section-head">
+        <span class="pill-badge">TAP TO FLIP</span>
+        <h2 class="section-title">✨ Har Card Ko Tap Karo</h2>
+        <p class="section-sub">Ek cute surprise chhupa hai andar!</p>
+      </div>
+      <div class="flip-grid">
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <span class="flip-emoji">🌹</span>
+              <span class="flip-title">Red Roses For You</span>
+              <span class="flip-tap-hint">Tap to open ✨</span>
+            </div>
+            <div class="flip-face flip-back">
+              Tumhe red roses itne pasand hai na! Agar paas hota toh abhi ek bada bouquet deta… tab tak yeh saare roses sirf tumhare liye! 🌹
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <span class="flip-emoji">🥰</span>
+              <span class="flip-title">You Are So Cute</span>
+              <span class="flip-tap-hint">Tap to open ✨</span>
+            </div>
+            <div class="flip-face flip-back">
+              Sacchi bolu? Tum bahut zyada cute ho. Tumse baat karte hi mera poora mood ek second mein mast ho jaata hai! ✨
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <span class="flip-emoji">🗣️</span>
+              <span class="flip-title">Our Sweet Talks</span>
+              <span class="flip-tap-hint">Tap to open ✨</span>
+            </div>
+            <div class="flip-face flip-back">
+              Meri Hindi thodi funny hai aur tumhari Bangla mujhe bahut cute lagti hai. Language kuch bhi ho, dil ki baat humesha same hai! 💞
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <span class="flip-emoji">💖</span>
+              <span class="flip-title">Only You, Always</span>
+              <span class="flip-tap-hint">Tap to open ✨</span>
+            </div>
+            <div class="flip-face flip-back">
+              Bangla mein, Hindi mein, ya English mein — har language mein bas ek hi baat bolni hai: I love you so much, Mimi! ❤️
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secret Wax-Sealed Bangla Love Note -->
+    <section class="card reveal seal-wrap">
+      <div class="section-head">
+        <span class="pill-badge">SECRET</span>
+        <h2 class="section-title">💌 Secret Bangla Note</h2>
+        <p class="section-sub">Red seal ko tap karo aur note kholo!</p>
+      </div>
+      <div class="wax-seal" id="wax-seal" role="button" tabindex="0" aria-label="Open secret Bangla note">💌</div>
+      <div id="bangla-note">
+        <div class="bangla-lines">
+          শুভ জন্মদিন আমার প্রিয় মিমি! 🌹<br />
+          তুমি আমার জীবনের সবচেয়ে সুন্দর গোলাপ।<br />
+          আমি তোমায় অনেক ভালোবাসি — আজ, কাল, আর সবসময়ের জন্য! ❤️
+        </div>
+        <div class="bangla-meaning">
+          Meaning: Happy Birthday my dear Mimi! You are the most beautiful rose in my life. I love you so much — today, tomorrow, and always!
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Birthday Cake -->
+    <section class="card reveal cake-wrap">
+      <div class="section-head">
+        <span class="pill-badge">WISH TIME</span>
+        <h2 class="section-title">🎂 Make a Wish, Mimi!</h2>
+        <p class="section-sub">Candles ko tap karke blow out karo!</p>
+      </div>
+      <div class="cake" id="cake" role="button" tabindex="0" aria-label="Tap to blow out candles">
+        <div class="candles">
+          <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+          <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+          <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-bottom"></div>
+        <div class="cake-plate"></div>
+      </div>
+      <div id="cake-msg"></div>
+      <button id="relight-btn" type="button">🕯️ Relight Candles</button>
+    </section>
+
+    <!-- Closing Reassurance Promise -->
+    <section class="card reveal">
+      <div class="section-head">
+        <span class="pill-badge">PROMISE</span>
+        <h2 class="section-title">🌙 Ek Baat Hamesha Yaad Rakhna</h2>
+      </div>
+      <p class="promise-text">
+        Mimi, chahe main kitna bhi busy kyun na rahoon ya kaam mein phasa rahoon, main hamesha tumhare baare mein sochta hoon. Kuch bhi ho jaaye, I always love you. Jab bhi tum sad feel karo, bura lage, ya akela lage — kabhi mat bhoolna ki <strong>tumhara Lohith hamesha tumhare paas hai</strong>. Bas ek message kar dena, main hamesha hoon tumhare liye! ❤️
+      </p>
+
+      <div class="mood-pills">
+        <button class="mood-pill" type="button" data-mood="miss">💭 Miss kar rahi ho?</button>
+        <button class="mood-pill" type="button" data-mood="sad">🥺 Sad feel ho raha hai?</button>
+        <button class="mood-pill" type="button" data-mood="busy">⏳ Jab main busy hoon</button>
+      </div>
+      <div id="mood-note"></div>
+
+      <button class="btn btn-gold btn-wide" id="love-lohith-btn" type="button">
+        💖 Touch this to say I love you to Lohith
+      </button>
+    </section>
+
+    <!-- Romantic Mode Finale Card -->
+    <section class="card" id="love-response-card">
+      <div class="section-head">
+        <span class="pill-badge">ROMANTIC MODE ON</span>
+        <h2 class="section-title">✨ Forever Yours, Lohith ✨</h2>
+      </div>
+      <div class="finale-bangla">আমি তোমায় অনেক ভালোবাসি, মিমি! 🌹</div>
+      <p class="finale-body">Yay, ab Romantic Mode on ho gaya sirf tumhare liye! Thank you meri life mein aane ke liye, Mimi. Happy Birthday my love — I will always love you and care for you.
+— Hamesha tumhara, Lohith ❤️</p>
+      <button class="btn btn-wide" id="replay-spray-btn" type="button">🌹 Replay Rose Shower</button>
+    </section>
+
+    <footer>Made with endless red roses &amp; love by Lohith for Israt Jahan Mim 🌹</footer>
+  </main>
+
+  <script>
+    (() => {
+      // =================================================================
+      // 1. DPR-SCALED CANVAS WITH PRE-RENDERED SPRITES & GROUND CARPET
+      // =================================================================
+      const canvas = document.getElementById("fx-canvas");
+      const ctx = canvas.getContext("2d", { alpha: true });
+      let W = 0, H = 0, dpr = 1;
+
+      function makePetalSprite(outer, mid, highlight) {
+        const s = document.createElement("canvas");
+        s.width = 48;
+        s.height = 48;
+        const g = s.getContext("2d");
+        g.translate(24, 24);
+        const grad = g.createRadialGradient(-5, -6, 2, 0, 2, 20);
+        grad.addColorStop(0, highlight);
+        grad.addColorStop(0.42, mid);
+        grad.addColorStop(1, outer);
+        g.fillStyle = grad;
+        g.beginPath();
+        g.moveTo(0, -19);
+        g.bezierCurveTo(17, -12, 16, 15, 0, 19);
+        g.bezierCurveTo(-16, 15, -17, -12, 0, -19);
+        g.fill();
+        // Soft inner petal vein
+        g.strokeStyle = "rgba(255, 232, 238, 0.34)";
+        g.lineWidth = 1.1;
+        g.beginPath();
+        g.moveTo(0, -14);
+        g.quadraticCurveTo(2, 0, 0, 14);
+        g.stroke();
+        return s;
+      }
+
+      function makeHeartSprite(color) {
+        const s = document.createElement("canvas");
+        s.width = 32;
+        s.height = 32;
+        const g = s.getContext("2d");
+        g.translate(16, 16);
+        g.fillStyle = color;
+        g.beginPath();
+        g.moveTo(0, 10);
+        g.bezierCurveTo(-14, 1, -13, -10, -6, -10);
+        g.bezierCurveTo(-2, -10, 0, -6, 0, -6);
+        g.bezierCurveTo(0, -6, 2, -10, 6, -10);
+        g.bezierCurveTo(13, -10, 14, 1, 0, 10);
+        g.fill();
+        return s;
+      }
+
+      function makeStarSprite(color) {
+        const s = document.createElement("canvas");
+        s.width = 28;
+        s.height = 28;
+        const g = s.getContext("2d");
+        g.translate(14, 14);
+        g.fillStyle = color;
+        g.beginPath();
+        g.moveTo(0, -11);
+        g.lineTo(2.8, -2.8);
+        g.lineTo(11, 0);
+        g.lineTo(2.8, 2.8);
+        g.lineTo(0, 11);
+        g.lineTo(-2.8, 2.8);
+        g.lineTo(-11, 0);
+        g.lineTo(-2.8, -2.8);
+        g.closePath();
+        g.fill();
+        return s;
+      }
+
+      const PETAL_SPRITES = [
+        makePetalSprite("#9e0b2e", "#ff1744", "#ff8fab"),
+        makePetalSprite("#880d2c", "#e11d48", "#ff9ebb"),
+        makePetalSprite("#a4133c", "#ff4d6d", "#ffb3c6"),
+        makePetalSprite("#800f2f", "#c9184a", "#ff8fab")
+      ];
+      const HEART_SPRITES = [
+        makeHeartSprite("#ff3b6b"),
+        makeHeartSprite("#ff8fab")
+      ];
+      const STAR_SPRITES = [
+        makeStarSprite("#ffd166"),
+        makeStarSprite("#ffe9a8")
+      ];
+      const FOIL_COLORS = ["#ffd166", "#ffe9a8", "#ff4d6d", "#ff8fab", "#fff8fa"];
+
+      function resizeCanvas() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      const active = [];
+      const settled = [];
+      const MAX_ACTIVE = 240;
+      const MAX_SETTLED = 160;
+      let romanticSprayUntil = 0;
+
+      function pushActive(p) {
+        if (active.length >= MAX_ACTIVE) active.shift();
+        active.push(p);
+      }
+
+      function pushSettled(p) {
+        if (settled.length >= MAX_SETTLED) settled.shift();
+        settled.push(p);
+      }
+
+      function getGroundY() {
+        return H - (8 + Math.random() * 28);
+      }
+
+      function spawnPetal(x, y, vx, vy, side = null, scale = 1, canSettle = true, alpha = 0.95) {
+        pushActive({
+          kind: "petal",
+          sprite: PETAL_SPRITES[(Math.random() * PETAL_SPRITES.length) | 0],
+          x, y, vx, vy, side, canSettle,
+          size: (18 + Math.random() * 12) * scale,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.045,
+          tilt: Math.random() * Math.PI,
+          vTilt: 0.028 + Math.random() * 0.028,
+          phase: Math.random() * Math.PI * 2,
+          groundY: getGroundY(),
+          alpha
+        });
+      }
+
+      function spawnFoil(x, y, vx, vy, side = null, canSettle = true) {
+        pushActive({
+          kind: "foil",
+          color: FOIL_COLORS[(Math.random() * FOIL_COLORS.length) | 0],
+          x, y, vx, vy, side, canSettle,
+          w: 9 + Math.random() * 6,
+          h: 4.5 + Math.random() * 3.5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.1,
+          tilt: Math.random() * Math.PI,
+          vTilt: 0.06 + Math.random() * 0.05,
+          groundY: getGroundY(),
+          alpha: 0.96
+        });
+      }
+
+      function spawnStar(x, y, vx, vy, side = null, canSettle = true, size = 12) {
+        pushActive({
+          kind: "star",
+          sprite: STAR_SPRITES[(Math.random() * STAR_SPRITES.length) | 0],
+          x, y, vx, vy, side, canSettle,
+          size: size + Math.random() * 6,
+          rot: Math.random() * Math.PI,
+          vRot: (Math.random() - 0.5) * 0.06,
+          phase: Math.random() * Math.PI * 2,
+          groundY: getGroundY(),
+          alpha: 0.96
+        });
+      }
+
+      function spawnHeart(x, y, vx, vy, side = null, canSettle = false, size = 14) {
+        pushActive({
+          kind: "heart",
+          sprite: HEART_SPRITES[(Math.random() * HEART_SPRITES.length) | 0],
+          x, y, vx, vy, side, canSettle,
+          size: size + Math.random() * 6,
+          rot: (Math.random() - 0.5) * 0.4,
+          vRot: (Math.random() - 0.5) * 0.02,
+          phase: Math.random() * Math.PI * 2,
+          groundY: getGroundY(),
+          alpha: 0.85,
+          decay: canSettle ? 0 : 0.004
+        });
+      }
+
+      // Immediately lush ambient background (visible even on the lock screen!)
+      for (let i = 0; i < 24; i++) {
+        const bg = i < 10;
+        spawnPetal(
+          Math.random() * W,
+          Math.random() * H,
+          (Math.random() - 0.5) * 0.55,
+          0.6 + Math.random() * 0.8,
+          null,
+          bg ? 0.65 : 1.02,
+          false,
+          bg ? 0.5 : 0.92
+        );
+      }
+      for (let i = 0; i < 18; i++) {
+        pushActive({
+          kind: "firefly",
+          sprite: STAR_SPRITES[i % 2],
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: -(0.35 + Math.random() * 0.55),
+          size: 7 + Math.random() * 6,
+          rot: 0,
+          vRot: 0.015,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.72
+        });
+      }
+
+      // Slow-motion, non-crossing left & right side cannons
+      function fireSideSpray(pairs = 16, includeHearts = false) {
+        for (let i = 0; i < pairs; i++) {
+          const ly = H * (0.34 + Math.random() * 0.38);
+          const ry = H * (0.34 + Math.random() * 0.38);
+          const lvx = 1.8 + Math.random() * 2.8;
+          const rvx = -(1.8 + Math.random() * 2.8);
+          const lvy = -(3.5 + Math.random() * 3.7);
+          const rvy = -(3.5 + Math.random() * 3.7);
+          const roll = Math.random();
+
+          if (roll < 0.48) {
+            spawnPetal(-10, ly, lvx, lvy, "left", 1.02, true);
+            spawnPetal(W + 10, ry, rvx, rvy, "right", 1.02, true);
+          } else if (roll < 0.76) {
+            spawnStar(-10, ly, lvx * 0.9, lvy * 0.95, "left", true, 12);
+            spawnStar(W + 10, ry, rvx * 0.9, rvy * 0.95, "right", true, 12);
+          } else if (includeHearts && roll < 0.88) {
+            spawnHeart(-10, ly, lvx * 0.85, lvy * 0.9, "left", true, 14);
+            spawnHeart(W + 10, ry, rvx * 0.85, rvy * 0.9, "right", true, 14);
+          } else {
+            spawnFoil(-10, ly, lvx, lvy, "left", true);
+            spawnFoil(W + 10, ry, rvx, rvy, "right", true);
+          }
+        }
+      }
+
+      function spawnRoseStorm(count = 36) {
+        for (let i = 0; i < count; i++) {
+          spawnPetal(
+            Math.random() * W,
+            -20 - Math.random() * 140,
+            (Math.random() - 0.5) * 1.1,
+            1.1 + Math.random() * 1.3,
+            null,
+            0.95 + Math.random() * 0.25,
+            true
+          );
+        }
+      }
+
+      function drawParticle(p, now, isSettled) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        let a = p.alpha;
+        if (p.kind === "firefly") {
+          a *= 0.45 + 0.55 * Math.sin(now * 0.003 + p.phase);
+        } else if (p.kind === "star" && isSettled) {
+          a *= 0.48 + 0.52 * Math.sin(now * 0.005 + p.phase);
+        }
+        ctx.globalAlpha = Math.max(0, Math.min(1, a));
+
+        if (p.kind === "petal") {
+          const sy = isSettled ? 0.38 : (Math.cos(p.tilt) * 0.65 + 0.35);
+          ctx.scale(1, sy);
+          ctx.drawImage(p.sprite, -p.size / 2, -p.size / 2, p.size, p.size);
+        } else if (p.kind === "foil") {
+          const sy = isSettled ? 0.45 : Math.cos(p.tilt);
+          ctx.scale(1, sy);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        } else {
+          ctx.drawImage(p.sprite, -p.size / 2, -p.size / 2, p.size, p.size);
+        }
+        ctx.restore();
+      }
+
+      let lastTime = performance.now();
+      let lastAmbient = 0;
+      let lastHeart = 0;
+      let lastSpray = 0;
+
+      function animate(now) {
+        const dt = Math.min((now - lastTime) / 16.67, 2.2);
+        lastTime = now;
+        ctx.clearRect(0, 0, W, H);
+
+        // Continuous ambient drifting petals
+        if (now - lastAmbient > 520) {
+          lastAmbient = now;
+          const isBg = Math.random() < 0.45;
+          spawnPetal(
+            Math.random() * W,
+            -20,
+            (Math.random() - 0.5) * 0.7,
+            0.7 + Math.random() * 0.85,
+            null,
+            isBg ? 0.66 : 1.0,
+            !isBg,
+            isBg ? 0.52 : 0.94
+          );
+        }
+
+        // Occasional floating soft mini heart
+        if (now - lastHeart > 2200) {
+          lastHeart = now;
+          spawnHeart(Math.random() * W, H + 12, (Math.random() - 0.5) * 0.4, -0.7 - Math.random() * 0.5, null, false, 13);
+        }
+
+        // 8-second continuous slow-motion non-crossing Romantic Mode spray
+        if (now < romanticSprayUntil && now - lastSpray > 135) {
+          lastSpray = now;
+          fireSideSpray(1, true);
+        }
+
+        const leftMax = W * 0.45;
+        const rightMin = W * 0.55;
+
+        // Draw settled ground carpet
+        for (let i = settled.length - 1; i >= 0; i--) {
+          const p = settled[i];
+          if (now > p.fadeAt) {
+            p.alpha -= (1 / 160) * dt;
+          }
+          if (p.alpha <= 0) {
+            settled.splice(i, 1);
+            continue;
+          }
+          drawParticle(p, now, true);
+        }
+
+        // Update & draw active particles
+        for (let i = active.length - 1; i >= 0; i--) {
+          const p = active[i];
+
+          if (p.kind === "firefly") {
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.rot += p.vRot * dt;
+            if (p.y < -20) {
+              p.y = H + 20;
+              p.x = Math.random() * W;
+            }
+            drawParticle(p, now, false);
+            continue;
+          }
+
+          if (p.kind === "heart" && !p.canSettle) {
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.alpha -= p.decay * dt;
+            if (p.alpha <= 0 || p.y < -30) {
+              active.splice(i, 1);
+              continue;
+            }
+            drawParticle(p, now, false);
+            continue;
+          }
+
+          // Slow dreamy physics & leaf flutter
+          p.vx *= Math.pow(0.975, dt);
+          if (p.kind === "petal") {
+            p.vy = Math.min(p.vy + 0.065 * dt, 2.2);
+            p.vx += Math.sin(p.tilt + p.phase) * 0.025 * dt;
+          } else {
+            p.vy = Math.min(p.vy + 0.085 * dt, 2.8);
+          }
+
+          // Enforce strict center midline so left & right sprays NEVER cross
+          if (p.side === "left" && p.x > leftMax) {
+            p.x = leftMax;
+            p.vx = -Math.abs(p.vx) * 0.25;
+          } else if (p.side === "right" && p.x < rightMin) {
+            p.x = rightMin;
+            p.vx = Math.abs(p.vx) * 0.25;
+          }
+
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.rot += p.vRot * dt;
+          if (p.vTilt) p.tilt += p.vTilt * dt;
+
+          // Settle gently along bottom ground carpet (~9-11s twinkling rest)
+          if (p.canSettle && p.y >= p.groundY && p.vy > 0) {
+            p.y = p.groundY;
+            p.vx = 0;
+            p.vy = 0;
+            p.vRot = 0;
+            p.fadeAt = now + 9000 + Math.random() * 2000;
+            active.splice(i, 1);
+            pushSettled(p);
+            continue;
+          }
+
+          if (p.y > H + 40) {
+            if (!p.canSettle && p.alpha < 0.7) {
+              // Recycle ambient background petal
+              p.y = -20;
+              p.x = Math.random() * W;
+              p.vy = 0.65 + Math.random() * 0.75;
+            } else {
+              active.splice(i, 1);
+            }
+            continue;
+          }
+          drawParticle(p, now, false);
+        }
+
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+
+      // Throttled touch/swipe sparkle trail
+      let lastTrail = 0;
+      document.addEventListener("pointermove", (e) => {
+        const now = performance.now();
+        if (now - lastTrail < 60) return;
+        lastTrail = now;
+        spawnStar(e.clientX, e.clientY, (Math.random() - 0.5) * 1.1, -0.5 - Math.random() * 0.6, null, false, 9);
+        if (Math.random() < 0.25) {
+          spawnPetal(e.clientX, e.clientY, (Math.random() - 0.5) * 1.2, 0.7 + Math.random(), null, 0.58, false, 0.85);
+        }
+      }, { passive: true });
+
+      // Non-overlapping cute floating pop-up tags
+      const activePopTags = [];
+      let popSlot = 0;
+      function showPopTag(text, x, y) {
+        if (activePopTags.length >= 2) {
+          const old = activePopTags.shift();
+          old.remove();
+        }
+        const el = document.createElement("div");
+        el.className = "pop-tag";
+        el.textContent = text;
+        const safeX = x !== undefined ? Math.min(W - 85, Math.max(85, x)) : (popSlot % 2 === 0 ? W * 0.34 : W * 0.66);
+        const safeY = y !== undefined ? Math.min(H - 90, Math.max(92, y)) : (popSlot % 2 === 0 ? H * 0.28 : H * 0.38);
+        popSlot++;
+        el.style.left = `${safeX}px`;
+        el.style.top = `${safeY}px`;
+        document.body.appendChild(el);
+        activePopTags.push(el);
+        setTimeout(() => {
+          const idx = activePopTags.indexOf(el);
+          if (idx !== -1) activePopTags.splice(idx, 1);
+          el.remove();
+        }, 2000);
+      }
+
+      // =================================================================
+      // 2. WARM HARMONY MUSIC BOX & ROMANTIC HARP SHIFT (WEB AUDIO)
+      // =================================================================
+      let audioCtx = null, musicTimer = null, isPlaying = false, romanticAudio = false, chordIdx = 0;
+      const musicBtn = document.getElementById("music-btn");
+      const musicChords = [
+        [523.25, 659.25], [587.33, 739.99], [659.25, 783.99], [523.25, 659.25],
+        [698.46, 880.0],  [659.25, 783.99], [587.33, 783.99], [523.25, 659.25]
+      ];
+      const romanticHarp = [
+        [440.0, 554.37, 659.25, 880.0],
+        [493.88, 622.25, 739.99, 987.77],
+        [523.25, 659.25, 783.99, 1046.5],
+        [587.33, 739.99, 880.0, 1174.66]
+      ];
+
+      function initAudio() {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+        } catch (_) {}
+      }
+
+      function playChord(freqs, stagger = 0.04, vol = 0.042, dur = 1.4) {
+        if (!audioCtx) return;
+        const base = audioCtx.currentTime;
+        freqs.forEach((f, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = i === 0 ? "triangle" : "sine";
+          osc.frequency.value = f;
+          const t0 = base + i * stagger;
+          gain.gain.setValueAtTime(0.0005, t0);
+          gain.gain.exponentialRampToValueAtTime(i === 0 ? vol : vol * 0.65, t0 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0005, t0 + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t0);
+          osc.stop(t0 + dur + 0.05);
+        });
+      }
+
+      function stepMusic() {
+        if (romanticAudio) {
+          playChord(romanticHarp[chordIdx++ % romanticHarp.length], 0.09, 0.036, 1.9);
+        } else {
+          playChord(musicChords[chordIdx++ % musicChords.length], 0.03, 0.038, 1.3);
+        }
+      }
+
+      musicBtn.addEventListener("click", () => {
+        initAudio();
+        isPlaying = !isPlaying;
+        if (isPlaying) {
+          musicBtn.classList.add("playing");
+          musicBtn.textContent = "🎵 Sound: On";
+          stepMusic();
+          musicTimer = setInterval(stepMusic, 840);
+        } else {
+          musicBtn.classList.remove("playing");
+          musicBtn.textContent = "🎵 Sound: Off";
+          clearInterval(musicTimer);
+        }
+      });
+
+      // =================================================================
+      // 3. INTERACTIVE BLOOM-A-ROSE GARDEN (STARTS WITH 3 PRE-BLOOMED)
+      // =================================================================
+      const gardenWrap = document.getElementById("garden-wrap");
+      const gardenCanvas = document.getElementById("garden-canvas");
+      const gCtx = gardenCanvas.getContext("2d");
+      const gardenCounter = document.getElementById("garden-counter");
+      const blooms = [];
+      const CUTE_LABELS = ["Mimi ❤️", "Meri Jaan", "So Cute! 🥰", "Amar Golap 🌹", "Love You!", "Best Smile ✨"];
+      let totalRoses = 0;
+
+      function seedInitialRoses() {
+        const rect = gardenWrap.getBoundingClientRect();
+        if (!rect.width || blooms.length > 0) return;
+        const spots = [
+          { fx: 0.24, fy: 0.56, r: 22 },
+          { fx: 0.50, fy: 0.42, r: 26 },
+          { fx: 0.76, fy: 0.58, r: 22 }
+        ];
+        spots.forEach((sp) => {
+          blooms.push({
+            x: rect.width * sp.fx,
+            y: rect.height * sp.fy,
+            r: sp.r,
+            stemH: rect.height - rect.height * sp.fy,
+            rot: Math.random() * Math.PI,
+            progress: 1
+          });
+        });
+        totalRoses = 3;
+        gardenCounter.textContent = "🌹 3 Roses";
+      }
+
+      function resizeGarden() {
+        const rect = gardenWrap.getBoundingClientRect();
+        if (!rect.width) return;
+        const gdpr = Math.min(window.devicePixelRatio || 1, 2);
+        gardenCanvas.width = Math.floor(rect.width * gdpr);
+        gardenCanvas.height = Math.floor(rect.height * gdpr);
+        gCtx.setTransform(gdpr, 0, 0, gdpr, 0, 0);
+        seedInitialRoses();
+      }
+      window.addEventListener("resize", resizeGarden);
+
+      function drawBloomedRose(b) {
+        const r = b.r * b.progress;
+        gCtx.save();
+        gCtx.translate(b.x, b.y);
+        // Green stem
+        gCtx.strokeStyle = "#22c55e";
+        gCtx.lineWidth = 2.6;
+        gCtx.beginPath();
+        gCtx.moveTo(0, r * 0.35);
+        gCtx.lineTo(0, b.stemH);
+        gCtx.stroke();
+        // Green leaves
+        gCtx.fillStyle = "#16a34a";
+        gCtx.beginPath();
+        gCtx.ellipse(9, b.stemH * 0.52, 8, 3.6, -0.45, 0, Math.PI * 2);
+        gCtx.ellipse(-9, b.stemH * 0.66, 8, 3.6, 0.45, 0, Math.PI * 2);
+        gCtx.fill();
+        // Layered bright red rose petals
+        const layers = [
+          { n: 6, rad: r, color: "#c9184a" },
+          { n: 5, rad: r * 0.72, color: "#ff1744" },
+          { n: 4, rad: r * 0.46, color: "#ff8fab" }
+        ];
+        layers.forEach((L, li) => {
+          gCtx.fillStyle = L.color;
+          for (let i = 0; i < L.n; i++) {
+            const a = (i / L.n) * Math.PI * 2 + b.rot + li * 0.42;
+            gCtx.beginPath();
+            gCtx.arc(Math.cos(a) * L.rad * 0.36, Math.sin(a) * L.rad * 0.36, L.rad * 0.52, 0, Math.PI * 2);
+            gCtx.fill();
+          }
+        });
+        gCtx.fillStyle = "#ffd166";
+        gCtx.beginPath();
+        gCtx.arc(0, 0, Math.max(1.8, r * 0.14), 0, Math.PI * 2);
+        gCtx.fill();
+        gCtx.restore();
+      }
+
+      function renderGarden() {
+        const rect = gardenWrap.getBoundingClientRect();
+        if (rect.width > 0) {
+          gCtx.clearRect(0, 0, rect.width, rect.height);
+          for (const b of blooms) {
+            if (b.progress < 1) b.progress = Math.min(1, b.progress + 0.065);
+            drawBloomedRose(b);
+          }
+        }
+        requestAnimationFrame(renderGarden);
+      }
+      requestAnimationFrame(renderGarden);
+
+      gardenWrap.addEventListener("pointerdown", (e) => {
+        const rect = gardenWrap.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        if (blooms.length >= 26) blooms.shift();
+        blooms.push({
+          x, y,
+          r: 16 + Math.random() * 8,
+          stemH: Math.max(24, rect.height - y),
+          rot: Math.random() * Math.PI,
+          progress: 0.12
+        });
+        totalRoses++;
+        gardenCounter.textContent = `🌹 ${totalRoses} Roses`;
+        spawnStar(e.clientX, e.clientY, (Math.random() - 0.5) * 2.2, -1.2 - Math.random(), null, false, 12);
+        showPopTag(CUTE_LABELS[(totalRoses - 1) % CUTE_LABELS.length], e.clientX, e.clientY - 14);
+      });
+
+      // =================================================================
+      // 4. SCROLL PROGRESS BAR & INTERSECTION OBSERVER TYPEWRITER
+      // =================================================================
+      const progressBar = document.getElementById("scroll-progress");
+      window.addEventListener("scroll", () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+        progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      }, { passive: true });
+
+      const letterCopy =
+        "Hey meri pyari Mimi! 🥰\n\n" +
+        "Subho Jonmodin! Pata hai na, mujhe Hindi utni achhi nahi aati aur Bangla bhi seekh raha hoon… par dil se bas ek hi baat bolni hai: I love you so, so much!\n\n" +
+        "Tum itni cute ho yaar, tumhari smile aur tumhari baatein mera poora din happy bana deti hain. Red roses tumhe bahut pasand hai na, toh maine yeh poora page roses se bhar diya!\n\n" +
+        "Hamesha aise hi hasti raho meri jaan. Aaj ka din sirf tumhara hai! 🌹❤️";
+      let twStarted = false;
+
+      function startTypewriter() {
+        if (twStarted) return;
+        twStarted = true;
+        const box = document.getElementById("typewriter-box");
+        let idx = 0;
+        const timer = setInterval(() => {
+          idx++;
+          box.innerHTML = letterCopy.slice(0, idx).replace(/\n/g, "<br/>") + '<span class="tw-cursor"></span>';
+          if (idx >= letterCopy.length) {
+            clearInterval(timer);
+            box.textContent = letterCopy;
+          }
+        }, 26);
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            if (entry.target.id === "letter-card") startTypewriter();
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+      // =================================================================
+      // 5. PRIVATE LOCK SCREEN (SMOOTH DOUBLE-RAF FADE IN)
+      // =================================================================
+      const lockScreen = document.getElementById("lock-screen");
+      const lockCard = document.getElementById("lock-card");
+      const lockInput = document.getElementById("lock-input");
+      const lockError = document.getElementById("lock-error");
+      const mainContent = document.getElementById("main-content");
+
+      function tryUnlock() {
+        const val = lockInput.value.trim().toLowerCase();
+        if (val === "mimi" || val === "israt" || val === "israt jahan mim") {
+          lockScreen.classList.add("unlocked");
+          mainContent.classList.add("mounted");
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              mainContent.classList.add("visible");
+              resizeGarden();
+            });
+          });
+          fireSideSpray(18, true);
+          spawnRoseStorm(28);
+          showPopTag("Happy Birthday Mimi! 🌹", W / 2, H * 0.34);
+          if (navigator.vibrate) navigator.vibrate(40);
+        } else {
+          lockError.textContent = "Oops! Apna cute naam try karo — mimi ya israt 😉";
+          lockCard.classList.remove("shake");
+          void lockCard.offsetWidth;
+          lockCard.classList.add("shake");
+          if (navigator.vibrate) navigator.vibrate([30, 30, 30]);
+        }
+      }
+      document.getElementById("unlock-btn").addEventListener("click", tryUnlock);
+      lockInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") tryUnlock();
+      });
+
+      // =================================================================
+      // 6. INTERACTIVE BUTTONS, FLIP CARDS, SEAL, CAKE, MOODS & FINALE
+      // =================================================================
+      document.getElementById("rose-storm-btn").addEventListener("click", () => {
+        spawnRoseStorm(42);
+        showPopTag("Red Roses For Mimi 🌹");
+      });
+
+      document.getElementById("popper-btn").addEventListener("click", () => {
+        fireSideSpray(22, true);
+        showPopTag("Happy Birthday! 🎉");
+      });
+
+      document.querySelectorAll(".flip-card").forEach((card) => {
+        card.addEventListener("click", () => card.classList.toggle("flipped"));
+      });
+
+      // Secret Wax-Sealed Bangla Love Note
+      const waxSeal = document.getElementById("wax-seal");
+      function openBanglaNote() {
+        const note = document.getElementById("bangla-note");
+        note.style.display = "block";
+        fireSideSpray(16, true);
+        showPopTag("আমি তোমায় ভালোবাসি ❤️");
+      }
+      waxSeal.addEventListener("click", openBanglaNote);
+      waxSeal.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openBanglaNote();
+        }
+      });
+
+      // Interactive Birthday Cake
+      const cake = document.getElementById("cake");
+      const cakeMsg = document.getElementById("cake-msg");
+      const relightBtn = document.getElementById("relight-btn");
+      function blowOutCake() {
+        if (cake.classList.contains("blown")) return;
+        cake.classList.add("blown");
+        cakeMsg.textContent = "Yay! Happy Birthday Mimi — God bless you always! 🎂✨";
+        relightBtn.style.display = "inline-block";
+        fireSideSpray(24, true);
+        if (navigator.vibrate) navigator.vibrate([45, 35, 65]);
+      }
+      cake.addEventListener("click", blowOutCake);
+      cake.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          blowOutCake();
+        }
+      });
+      relightBtn.addEventListener("click", () => {
+        cake.classList.remove("blown");
+        cakeMsg.textContent = "";
+        relightBtn.style.display = "none";
+      });
+
+      // "Open When" Mood Pills
+      const MOOD_COPY = {
+        miss: "Aankhein band karo 5 seconds ke liye, Mimi. Main bhi shayad abhi tumhari smile yaad kar raha hoon — jab mann kare message kar dena! 💖",
+        sad: "Akele mat baithna yaar. Meri Hindi funny sahi, par mujhe batao — main tumhe hasa doonga jab tak tum phir se happy na ho jao. Tumhara Lohith yahin hai! 🌹",
+        busy: "Kaam se haath busy hote hain, dil nahi. Tum hamesha mere dimaag aur dil mein rehti ho — you are always my first priority! ✨"
+      };
+      const moodNote = document.getElementById("mood-note");
+      document.querySelectorAll(".mood-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll(".mood-pill").forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          moodNote.textContent = MOOD_COPY[pill.dataset.mood];
+          moodNote.style.display = "block";
+        });
+      });
+
+      // Trigger Romantic Mode 8-Second Slow-Motion Non-Crossing Spray
+      function triggerRomanticClimax(originX, originY) {
+        document.body.classList.add("romantic-mode");
+        romanticAudio = true;
+
+        if (navigator.vibrate) navigator.vibrate([90, 70, 140]);
+
+        const ring = document.createElement("div");
+        ring.className = "shockwave-ring";
+        ring.style.left = `${originX || W / 2}px`;
+        ring.style.top = `${originY || H / 2}px`;
+        document.body.appendChild(ring);
+        setTimeout(() => ring.remove(), 1200);
+
+        initAudio();
+        playChord([440.0, 554.37, 659.25, 880.0], 0.085, 0.048, 2.2);
+
+        const card = document.getElementById("love-response-card");
+        card.style.display = "block";
+        setTimeout(() => {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 120);
+
+        romanticSprayUntil = performance.now() + 8000;
+        fireSideSpray(20, true);
+        showPopTag("Forever Yours, Lohith 💖");
+      }
+
+      document.getElementById("love-lohith-btn").addEventListener("click", (e) => {
+        triggerRomanticClimax(e.clientX, e.clientY);
+      });
+
+      document.getElementById("replay-spray-btn").addEventListener("click", (e) => {
+        romanticSprayUntil = performance.now() + 8000;
+        fireSideSpray(20, true);
+        showPopTag("Love You Mimi! 🌹", e.clientX, e.clientY - 24);
+      });
+    })();
+  </script>
+</body>
+</html>
